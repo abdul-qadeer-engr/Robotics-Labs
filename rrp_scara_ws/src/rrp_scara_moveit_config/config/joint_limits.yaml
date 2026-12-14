@@ -1,0 +1,35 @@
+# Default velocity and acceleration scaling factors
+default_velocity_scaling_factor: 0.1
+default_acceleration_scaling_factor: 0.1
+
+joint_limits:
+  joint1:
+    has_velocity_limits: true
+    max_velocity: 1.4
+    has_acceleration_limits: true
+    max_acceleration: 1.0
+
+  joint2:
+    has_velocity_limits: true
+    max_velocity: 1.4
+    has_acceleration_limits: true
+    max_acceleration: 1.0
+
+  joint3:
+    has_velocity_limits: true
+    max_velocity: 0.1
+    has_acceleration_limits: true
+    max_acceleration: 0.5
+
+  left_finger_joint:
+    has_velocity_limits: true
+    max_velocity: 0.05
+    has_acceleration_limits: true
+    max_acceleration: 0.2
+
+  right_finger_joint:
+    has_velocity_limits: true
+    max_velocity: 0.05
+    has_acceleration_limits: true
+    max_acceleration: 0.2
+
