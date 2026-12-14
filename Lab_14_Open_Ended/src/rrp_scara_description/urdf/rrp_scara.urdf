@@ -1,0 +1,209 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="rrp_scara">
+  <link name="world"/>
+  <joint name="world_to_base" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.17" />
+      <geometry>
+        <box size="0.14 0.14 0.34" />
+      </geometry>
+      <material name="base_link_color">
+        <color rgba="0.25 0.27 0.30 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.17" />
+      <geometry>
+        <box size="0.14 0.14 0.34" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.17" rpy="0 0 0"/>
+      <mass value="2.0"/>
+      <inertia ixx="0.022533" ixy="0" ixz="0" iyy="0.022533" iyz="0" izz="0.006533"/>
+    </inertial>
+  </link>
+  <link name="upper_arm">
+    <visual>
+      <origin xyz="0.125 0 0" />
+      <geometry>
+        <box size="0.25 0.045 0.045" />
+      </geometry>
+      <material name="upper_arm_color">
+        <color rgba="0.10 0.45 0.90 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.125 0 0" />
+      <geometry>
+        <box size="0.25 0.045 0.045" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.125 0 0" rpy="0 0 0"/>
+      <mass value="0.5"/>
+      <inertia ixx="0.000169" ixy="0" ixz="0" iyy="0.002689" iyz="0" izz="0.002689"/>
+    </inertial>
+  </link>
+  <link name="forearm">
+    <visual>
+      <origin xyz="0.10 0 0" />
+      <geometry>
+        <box size="0.20 0.040 0.040" />
+      </geometry>
+      <material name="forearm_color">
+        <color rgba="0.15 0.65 0.90 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.10 0 0" />
+      <geometry>
+        <box size="0.20 0.040 0.040" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.10 0 0" rpy="0 0 0"/>
+      <mass value="0.4"/>
+      <inertia ixx="0.000107" ixy="0" ixz="0" iyy="0.001387" iyz="0" izz="0.001387"/>
+    </inertial>
+  </link>
+  <link name="slide">
+    <visual>
+      <origin xyz="0 0 -0.03" />
+      <geometry>
+        <box size="0.03 0.03 0.17" />
+      </geometry>
+      <material name="slide_color">
+        <color rgba="0.80 0.80 0.83 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.03" />
+      <geometry>
+        <box size="0.03 0.03 0.17" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 -0.03" rpy="0 0 0"/>
+      <mass value="0.3"/>
+      <inertia ixx="0.000739" ixy="0" ixz="0" iyy="0.000739" iyz="0" izz="0.000045"/>
+    </inertial>
+  </link>
+  <link name="palm">
+    <visual>
+      <origin xyz="0 0 0" />
+      <geometry>
+        <box size="0.060 0.10 0.025" />
+      </geometry>
+      <material name="palm_color">
+        <color rgba="0.25 0.27 0.30 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" />
+      <geometry>
+        <box size="0.060 0.10 0.025" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.2"/>
+      <inertia ixx="0.000177" ixy="0" ixz="0" iyy="0.000070" iyz="0" izz="0.000227"/>
+    </inertial>
+  </link>
+  <link name="left_finger">
+    <visual>
+      <origin xyz="0 0 -0.0275" />
+      <geometry>
+        <box size="0.018 0.012 0.055" />
+      </geometry>
+      <material name="left_finger_color">
+        <color rgba="0.95 0.55 0.10 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.0275" />
+      <geometry>
+        <box size="0.018 0.012 0.055" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 -0.0275" rpy="0 0 0"/>
+      <mass value="0.05"/>
+      <inertia ixx="0.000013" ixy="0" ixz="0" iyy="0.000014" iyz="0" izz="0.000002"/>
+    </inertial>
+  </link>
+  <link name="right_finger">
+    <visual>
+      <origin xyz="0 0 -0.0275" />
+      <geometry>
+        <box size="0.018 0.012 0.055" />
+      </geometry>
+      <material name="right_finger_color">
+        <color rgba="0.95 0.55 0.10 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.0275" />
+      <geometry>
+        <box size="0.018 0.012 0.055" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 -0.0275" rpy="0 0 0"/>
+      <mass value="0.05"/>
+      <inertia ixx="0.000013" ixy="0" ixz="0" iyy="0.000014" iyz="0" izz="0.000002"/>
+    </inertial>
+  </link>
+  <link name="tool0" />
+  <joint name="joint1" type="revolute">
+    <parent link="base_link" />
+    <child link="upper_arm" />
+    <origin xyz="0 0 0.37" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.6" upper="2.6" effort="50" velocity="1.4" />
+  </joint>
+  <joint name="joint2" type="revolute">
+    <parent link="upper_arm" />
+    <child link="forearm" />
+    <origin xyz="0.25 0 -0.05" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.4" upper="2.4" effort="50" velocity="1.4" />
+  </joint>
+  <joint name="joint3" type="prismatic">
+    <parent link="forearm" />
+    <child link="slide" />
+    <origin xyz="0.20 0 0" />
+    <axis xyz="0 0 -1" />
+    <limit lower="0.0" upper="0.12" effort="50" velocity="0.1" />
+  </joint>
+  <joint name="palm_fixed" type="fixed">
+    <parent link="slide" />
+    <child link="palm" />
+    <origin xyz="0 0 -0.115" />
+  </joint>
+  <joint name="left_finger_joint" type="prismatic">
+    <parent link="palm" />
+    <child link="left_finger" />
+    <origin xyz="0 0.013 -0.0125" />
+    <axis xyz="0 1 0" />
+    <limit lower="0.0" upper="0.025" effort="50" velocity="0.05" />
+  </joint>
+  <joint name="right_finger_joint" type="prismatic">
+    <parent link="palm" />
+    <child link="right_finger" />
+    <origin xyz="0 -0.013 -0.0125" />
+    <axis xyz="0 -1 0" />
+    <limit lower="0.0" upper="0.025" effort="50" velocity="0.05" />
+  </joint>
+  <joint name="tool_fixed" type="fixed">
+    <parent link="slide" />
+    <child link="tool0" />
+    <origin xyz="0 0 -0.165" />
+  </joint>
+</robot>
