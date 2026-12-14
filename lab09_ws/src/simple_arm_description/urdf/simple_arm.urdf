@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<robot name="simple_2r_arm">
+<!-- Stationary base; the cylindrical base is 10 cm tall. -->
+<link name="base_link">
+<visual>
+<origin xyz="0 0 0.05" rpy="0 0 0"/>
+<geometry><cylinder radius="0.10" length="0.10"/></geometry>
+<material name="gray"><color rgba="0.55 0.55 0.55 1"/></material>
+</visual>
+</link>
+<!-- First arm segment: 40 cm long, along local +X. -->
+<link name="link_1">
+<visual>
+<origin xyz="0.20 0 0" rpy="0 0 0"/>
+<geometry><box size="0.40 0.06 0.06"/></geometry>
+<material name="red"><color rgba="0.95 0.20 0.20 1"/></material>
+</visual>
+</link>
+<!-- Motor-like hinge about the vertical Z axis. -->
+<joint name="joint_1" type="revolute">
+<parent link="base_link"/>
+<child link="link_1"/>
+<origin xyz="0 0 0.10" rpy="0 0 0"/><axis xyz="0 0 1"/>
+<limit lower="-1.57" upper="1.57" effort="10" velocity="1"/>
+</joint>
+<!-- Second arm segment: 30 cm long. -->
+<link name="link_2">
+<visual>
+<origin xyz="0.15 0 0" rpy="0 0 0"/>
+<geometry><box size="0.30 0.05 0.05"/></geometry>
+<material name="blue"><color rgba="0.15 0.40 0.95 1"/></material>
+</visual>
+</link>
+<!-- Elbow hinge, 40 cm from the first joint. -->
+<joint name="joint_2" type="revolute">
+<parent link="link_1"/>
+<child link="link_2"/>
+<origin xyz="0.40 0 0" rpy="0 0 0"/>
+<axis xyz="0 0 1"/>
+<limit lower="-1.57" upper="1.57" effort="10" velocity="1"/>
+</joint>
+</robot>
