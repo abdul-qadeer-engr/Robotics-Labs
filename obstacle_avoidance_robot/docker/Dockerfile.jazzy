@@ -1,0 +1,33 @@
+FROM ros2-jazzy-harmonic-lab:lab14
+
+SHELL ["/bin/bash", "-lc"]
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Ensure required runtime packages are present (most are already in the lab image)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ros-jazzy-ros-gz-sim \
+    ros-jazzy-ros-gz-bridge \
+    ros-jazzy-image-view \
+    ros-jazzy-xacro \
+    ros-jazzy-robot-state-publisher \
+    && rm -rf /var/lib/apt/lists/*
+
+# Workaround: disable ros2_control gz system plugins that crash in this lab image
+RUN mkdir -p /opt/ros/jazzy/lib/_disabled && \
+    for f in /opt/ros/jazzy/lib/*ros2_control*system*.so; do mv "$f" /opt/ros/jazzy/lib/_disabled/ || true; done
+
+WORKDIR /ros2_ws
+COPY . /ros2_ws/src/my_robot
+
+RUN source /opt/ros/jazzy/setup.bash && \
+    cd /ros2_ws && \
+    colcon build --packages-select my_robot --symlink-install
+
+COPY docker/entrypoint.jazzy.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+ENV QT_X11_NO_MITSHM=1
+ENV GZ_SIM_RESOURCE_PATH=/ros2_ws/install/my_robot/share
+
+ENTRYPOINT ["/entrypoint.sh"]
+CMD ["ros2", "launch", "my_robot", "my_robot_gz_sim.launch.py", "camera_view:=true"]
